@@ -97,7 +97,10 @@ Call this function to enable/disable or check/uncheck menu items of the applicat
 
 #### createContextMenu
 ```typescript
-app.createContextMenu: (menuItems: IMenuItem[], callback: (menuHandle: string) => void) => void;
+app.createContextMenu: (
+	menuItems: IMenuItem[],
+	callback: (menuHandle: string) => void
+) => void;
 ```
 
 createContextMenu creates a new context menu and returns an opaque handle in the callback function once it is created. This handle is passed to showContextMenu to show the context menu at location (x,y).
@@ -111,7 +114,12 @@ createContextMenu creates a new context menu and returns an opaque handle in the
 
 #### showContextMenu
 ```typescript
-app.showContextMenu: (menuHandle: string, x: number, y: number, callback: (menuCommandId: string) => void) => void;
+app.showContextMenu: (
+	menuHandle: string,
+	x: number,
+	y: number,
+	callback: (menuCommandId: string) => void
+) => void;
 ```
 
 The callback function to showContextMenu is called as soon as the
@@ -169,7 +177,10 @@ handlers registered with ```onCustomURL``` will be invoked.
 
 #### loadPreferences
 ```typescript
-app.loadPreferences: (key: string, callback: (preferences: any) => void) => void;
+app.loadPreferences: (
+	key: string,
+	callback: (preferences: any) => void
+) => void;
 ```
 
 Loads application preferences (any JSON data, which have previously been stored using ```storePreferences```).
@@ -271,7 +282,10 @@ Opens the URL ```url``` in the browser referenced by ```browser```.
 
 #### getBrowserForUserAgent
 ```typescript
-app.getBrowserForUserAgent: (userAgent: IUserAgent, ca llback: (browser: IBrowser) => void) => void;
+app.getBrowserForUserAgent: (
+	userAgent: IUserAgent,
+	callback: (browser: IBrowser) => void
+) => void;
 ```
 
 Tries to determine the browser (represented by an ```IBrowser``` object) corresponding to the user agent ```userAgent``.
@@ -351,7 +365,10 @@ Reveals the file or directory at ```path``` in the file manager (Finder on Mac O
 
 #### startAccessingPath
 ```typescript
-app.startAccessingPath: (path: IPath, callback: (success: boolean) => void) => void;
+app.startAccessingPath: (
+	path: IPath,
+	callback: (success: boolean) => void
+) => void;
 ```
 
 Call this function to start accessing a file resource (a "security
@@ -385,7 +402,10 @@ scoped resource"), i.e., after you're done with a file operation.
 
 #### existsFile
 ```typescript
-app.existsFile: (path: IPath, callback: (exists: boolean) => void) => void;
+app.existsFile: (
+	path: IPath,
+	callback: (exists: boolean) => void
+) => void;
 ```
 
 Determines if the file at path exists.
@@ -399,7 +419,10 @@ Determines if the file at path exists.
 
 #### isDirectory
 ```typescript
-app.isDirectory: (path: IPath, callback: (isDir: boolean) => void) => void;
+app.isDirectory: (
+	path: IPath,
+	callback: (isDir: boolean) => void
+) => void;
 ```
 
 Checks if the path at ```path``` is a directory.
@@ -413,7 +436,10 @@ Checks if the path at ```path``` is a directory.
 
 #### makeDirectory
 ```typescript
-app.makeDirectory: (path: IPath, callback: (success: boolean) => void) => void;
+app.makeDirectory: (
+	path: IPath,
+	callback: (success: boolean) => void
+) => void;
 ```
 
 Creates a directory. The directory is created recursively, i.e., all
@@ -428,7 +454,11 @@ the directories along the path are created if they don't exist yet.
 
 #### readFile
 ```typescript
-app.readFile: (path: IPath, options: IReadFileOptions, callback: (contents: string) => void) => void;
+app.readFile: (
+	path: IPath,
+	options: IReadFileOptions,
+	callback: (contents: string) => void
+) => void;
 ```
 
 Reads the contents of the file at ```path```.
@@ -515,7 +545,8 @@ app.startProcess: (
 	executablePath: string, 
 	args: string[], 
 	cwd: string, 
-	callback: (exitCode: number, output: IOutputStreamData[]) => void) => void;
+	callback: (exitCode: number, output: IOutputStreamData[]) => void
+) => void;
 ```
 
 Starts the process with path ```executablePath``` and arguments ```args```
@@ -636,7 +667,10 @@ Zephyros since no XHR requests are supported there).
 
 #### getProxyForURL
 ```typescript
-app.getProxyForURL: (url: string, callback: (proxyConfig: IProxyConfig) => void) => void;
+app.getProxyForURL: (
+	url: string,
+	callback: (proxyConfig: IProxyConfig) => void
+) => void;
 ```
 
 Queries the system for a proxy URL to be used when accessing the URL ```url```.
@@ -652,7 +686,10 @@ Queries the system for a proxy URL to be used when accessing the URL ```url```.
 
 #### setWindowSize
 ```typescript
-app.setWindowSize: (size: ISize, callback?: (newSize: ISize) => void) => void;
+app.setWindowSize: (
+	size: ISize,
+	callback?: (newSize: ISize) => void
+) => void;
 ```
 
 Sets the size of the app's window.
@@ -710,7 +747,10 @@ task bar will flash.
 
 #### convertImage
 ```typescript
-app.convertImage: (base64ImageData: string, callback: (base64PNG: string) => void) => void;
+app.convertImage: (
+	base64ImageData: string,
+	callback: (base64PNG: string) => void
+) => void;
 ```
 
 Converts any base64-encoded image data to a base64-encoded PNG to
@@ -728,7 +768,11 @@ web content of the app).
 
 #### getPageImageForURL
 ```typescript
-app.getPageImageForURL: (url: string, width: number, callback: (imageData: string) => void) => void;
+app.getPageImageForURL: (
+	url: string, 
+	width: number,
+	callback: (imageData: string) => void
+) => void;
 ```
 
 Retrieves an image (screenshot) for the webpage at the URL ```url``` and returns the image as a base64-encoded PNG.
