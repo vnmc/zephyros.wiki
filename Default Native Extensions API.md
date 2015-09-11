@@ -9,9 +9,11 @@ onAddURLs: (callback: (urls: IPath[]) => void) => void;
 
 The callback function will be invoked when files or URLs are dropped on the dock icon.
 
+|Parameter|Description|
+|---|---|
 |callback|Function called with the files or URLs dropped on the dock icon as argument.|
 
-
+---
 
 ```typescript
 onMenuCommand: (callback: (commandId: string) => void) => void;
@@ -29,9 +31,11 @@ callback.
 On Windows, map your menu command IDs (menuID) by using
 ```Zephyros::SetMenuIDForCommand(commandId, menuID)```.
 		 
+|Parameter|Description|
+|---|---|
 |callback|Function called with the commandId of the menu item that was selected.|
 
-
+---
 
 ```typescript
 onFileChanged: (callback: (fileChanges: IFileChange[]) => void) => void;
@@ -40,9 +44,11 @@ onFileChanged: (callback: (fileChanges: IFileChange[]) => void) => void;
 The callback function will be called when file watching has been
 started on a directory, and a file in that directory has changed.
 		 
+|Parameter|Description|
+|---|---|
 |callback|Function called with an array of IFileChange objects, each of which identifies a file that has changed (was deleted or modified).|
 
-
+---
 
 ```typescript
 onCustomURL: (callback: (url: string) => void) => void;
@@ -51,9 +57,11 @@ onCustomURL: (callback: (url: string) => void) => void;
 The callback function will be called when the user clicked a URL
 with a custom protocol handled by your Zephyros app.
          
+|Parameter|Description|
+|---|---|
 |callback|Function called a custom protocol URL was clicked with the URL as argument.|
 
-
+---
 
 ```typescript
 onAppTerminating: (callback: () => void) => void;
@@ -61,6 +69,8 @@ onAppTerminating: (callback: () => void) => void;
 
 The callback function will be invoked when the app is about to terminate.
 		 
+|Parameter|Description|
+|---|---|
 |callback|Function called when the app is about to terminate. It doesn't receive any arguments.|
 
 
@@ -73,9 +83,11 @@ setMenuItemStatuses: (items: IMenuItemFlags) => void;
 
 Call this function to enable/disable or check/uncheck menu items of the application's native menu bar.
 
+|Parameter|Description|
+|---|---|
 |items|An IMenuItemFlags object defining which menu items' states to modify. "items" is basically a hash with the menu items' IDs as keys and bitwise OR combination of the constants <ul><li>```ENABLED = 1```</li><li>```CHECKED = 2```</li></ul> as values (i.e., a value of 0 means disabled and unchecked, 1 means enabled and unchecked, 2 is disabled and checked, 3 is enabled and checked).|
 
-
+---
 
 ```typescript
 createContextMenu: (menuItems: IMenuItem[], callback: (menuHandle: string) => void) => void;
@@ -83,10 +95,12 @@ createContextMenu: (menuItems: IMenuItem[], callback: (menuHandle: string) => vo
 
 createContextMenu creates a new context menu and returns an opaque handle in the callback function once it is created. This handle is passed to showContextMenu to show the context menu at location (x,y).
 		 
+|Parameter|Description|
+|---|---|
 |menuItems|An array of menu items (IMenuItem objects) making up the context menu.|
 |callback|Callback called with an opaque menu handle to be passed to a subsequent call to "showContextMenu".|
 
-
+---
 
 ```typescript
 showContextMenu: (menuHandle: string, x: number, y: number, callback: (menuCommandId: string) => void) => void;
@@ -97,11 +111,14 @@ user has clicked a menu item (or has made the menu disappear),
 which gets passed the menuCommandId as argument or the empty string
 if no menu item was selected.
 		 
+|Parameter|Description|
+|---|---|
 |menuHandle|The handle of the menu to display. Call "createContextMenu" prior to calling ```showContextMenu``` to obtain the menu handle.|
 |x|The x-coordinate of the position at which the context menu will be displayed.|
 |y|The y-coordinate of the position at which the context menu will be displayed.|
 |callback|Callback function called when the user selects a menu item of the context menu.|
 
+---
 
 ```typescript
 copyToClipboard: (text: string) => void;
@@ -109,6 +126,8 @@ copyToClipboard: (text: string) => void;
 
 Copies the text "text" to the clipboard.
 
+|Parameter|Description|
+|---|---|
 |text|The text to copy to the clipboard.|
 
 
@@ -124,10 +143,12 @@ Loads application preferences (any JSON data, which have previously been stored 
 On Mac, the preferences are saved in the file ~/Library/Preferences/{app-bundle-id}.plist.
 On Windows, the preferences are written to the registry under the key HKCU\{reg-key}, where {reg-key} is the key you set using ```Zephyros::SetWindowsInfo``` in the native app.
 
+|Parameter|Description|
+|---|---|
 |key|A key under which to store the preferences. The key enables you to store different sets of preferences.|
 |callback|Callback invoked with the data once they have been loaded.|
 
-
+---
 
 ```typescript
 storePreferences: (key: string, preferences: any) => void;
@@ -138,10 +159,12 @@ Stores application preferences.
 On Mac, the preferences are saved in the file ~/Library/Preferences/{app-bundle-id}.plist.
 On Windows, the preferences are written to the registry under the key HKCU\{reg-key}, where {reg-key} is the key you set using ```Zephyros::SetWindowsInfo``` in the native app.
 
+|Parameter|Description|
+|---|---|
 |key|A key under which to store the preferences. The key enables you to store different sets of preferences.|
 |preferences|The preferences to store. Can be an arbitrary JSON object.|
 
-
+---
 
 ```typescript
 getUpdaterSettings: (callback: (settings: IUpdaterSettings) => void) => void;
@@ -149,9 +172,11 @@ getUpdaterSettings: (callback: (settings: IUpdaterSettings) => void) => void;
 
 Loads the settings for the in-app updater.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback function called with an IUpdaterSettings object.|
 
-
+---
 
 ```typescript
 setUpdaterSettings: (settings: IUpdaterSettings) => void;
@@ -159,6 +184,8 @@ setUpdaterSettings: (settings: IUpdaterSettings) => void;
 
 Saves the settings for the in-app updater.
 
+|Parameter|Description|
+|---|---|
 |settings|The IUpdaterSettings object containing the updater settings.|
 
 
@@ -171,9 +198,11 @@ getBrowsers: (callback: (browsers: IBrowser[]) => void) => void;
 
 Finds all browsers installed on the system and calls "callback" with the result.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with the result, an array of IBrowser objects.|
 
-
+---
 
 ```typescript
 getDefaultBrowser: (callback: (browser: IBrowser) => void) => void;
@@ -181,9 +210,11 @@ getDefaultBrowser: (callback: (browser: IBrowser) => void) => void;
 
 Finds the default browser installed on the system.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with an IBrowser object as argument representing the default browser.|
 
-
+---
 
 ```typescript
 openUrl: (url: string, browser: IBrowser) => void;
@@ -191,10 +222,12 @@ openUrl: (url: string, browser: IBrowser) => void;
 
 Opens the URL "url" in the browser referenced by "browser".
 
+|Parameter|Description|
+|---|---|
 |url|The URL to open.|
 |browser|An IBrowser object (which can be retrieved by calling "getBrowsers" or "getDefaultBrowser") representing the browser in which the URL will be opened.|
 
-
+---
 
 ```typescript
 getBrowserForUserAgent: (userAgent: IUserAgent, ca llback: (browser: IBrowser) => void) => void;
@@ -202,6 +235,8 @@ getBrowserForUserAgent: (userAgent: IUserAgent, ca llback: (browser: IBrowser) =
 
 Tries to determine the browser (represented by an IBrowser object) corresponding to the user agent "userAgent".
 
+|Parameter|Description|
+|---|---|
 |userAgent|An IUserAgent object with information about the user agent.|
 |callback|Callback invoked with the browser found for the user agent "userAgent" or null if no locally installed browser for that user agent could be found.|
 
@@ -215,9 +250,11 @@ showOpenFileDialog: (callback: (path: IPath) => void) => void;
 
 Shows the OS dialog to open an existing file.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked when the user selected a file to open. The file is passed as an ```IPath``` object to the callback. If the user canceled the dialog, null is passed to the callback.|
 
-
+---
 
 ```typescript
 showSaveFileDialog: (callback: (path: IPath) => void) => void;
@@ -225,9 +262,11 @@ showSaveFileDialog: (callback: (path: IPath) => void) => void;
 
 Shows the OS dialog to save a file.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked when the user entered a filename to safe. The file is passed as an ```IPath``` object to the callback. ```null``` is passed if the dialog was canceled by the user.|
 
-
+---
 
 ```typescript
 showOpenDirectoryDialog: (callback: (path: IPath) => void) => void;
@@ -235,9 +274,11 @@ showOpenDirectoryDialog: (callback: (path: IPath) => void) => void;
 
 Shows the OS dialog to select a directory.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with the directory selected by the user as an ```IPath``` object. If the dialog was canceled, ```null``` is passed.|
 
-
+---
 
 ```typescript
 showOpenFileOrDirectoryDialog: (callback: (path: IPath) => void) => void;
@@ -245,9 +286,11 @@ showOpenFileOrDirectoryDialog: (callback: (path: IPath) => void) => void;
 
 Shows a dialog allowing to select either a file or a directory.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked when a file or a directory was selected by the user. The path to the file or directory is passed as a ```IPath``` object to the callback, or ```null``` if the dialog was canceled.|
 
-
+---
 
 ```typescript
 showInFileManager: (path: IPath) => void;
@@ -255,9 +298,11 @@ showInFileManager: (path: IPath) => void;
 
 Reveals the file or directory at "path" in the file manager (Finder on Mac OS X or Exporer in Windows).
 
+|Parameter|Description|
+|---|---|
 |path|The path to the directory or file to reveal.|
 
-
+---
 
 ```typescript
 getHomeDirectory: (callback: (path: IPath) => void) => void;
@@ -265,8 +310,11 @@ getHomeDirectory: (callback: (path: IPath) => void) => void;
 
 Retrieves the path to the user's home directory.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback called with the path to the user's home directory.|
 
+---
 
 ```typescript
 getComputerName: (callback: (computerName: string) => void) => void;
@@ -274,9 +322,11 @@ getComputerName: (callback: (computerName: string) => void) => void;
 
 Retrieves the name of the computer on which the app is run.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback called with the computer name as argument.|
 
-
+---
 
 ```typescript
 getDroppedURLs: (callback: (paths: IPath[]) => void) => void;
@@ -285,9 +335,11 @@ getDroppedURLs: (callback: (paths: IPath[]) => void) => void;
 Call this function after a drop event has occurred on the document.body
 to get the paths to the dropped files and URLs.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with an array of IPath objects containing the paths and URLs which were dropped onto the app.|
 
-
+---
 
 ```typescript
 getCustomURLs: () => void;
@@ -297,6 +349,7 @@ Call this function to get the custom URLs that were passed when the
 app was started (if any). If any URLs were passed, the event
 handlers registered with "onCustomURL" will be invoked.
 
+---
 
 ```typescript
 startAccessingPath: (path: IPath, callback: (success: boolean) => void) => void;
@@ -310,10 +363,12 @@ call ```stopAccessingPath```.
 **Note**: ```readFile``` and ```writeFile``` do this already, so there is no
 need to call this function prior to calling these functions.
 
+|Parameter|Description|
+|---|---|
 |path|The path of the file or directory to access.|
 |callback|Callback invoked when it is safe to access the file specified in "path" or if an error occurred granting access rights.|
 
-
+---
 
 ```typescript
 stopAccessingPath: (path: IPath) => void;
@@ -322,9 +377,11 @@ stopAccessingPath: (path: IPath) => void;
 Call this function to stop accessing a file resource (a "security
 scoped resource"), i.e., after you're done with a file operation.
 
+|Parameter|Description|
+|---|---|
 |path|The path of the file or directory that was accessed.|
 
-
+---
 
 ```typescript
 existsFile: (path: IPath, callback: (exists: boolean) => void) => void;
@@ -332,10 +389,12 @@ existsFile: (path: IPath, callback: (exists: boolean) => void) => void;
 
 Determines if the file at path exists.
 
+|Parameter|Description|
+|---|---|
 |path|The path of the file to test.|
 |callback|Callback invoked with a boolean flag indicating if the file exists.|
 
-
+---
 
 ```typescript
 isDirectory: (path: IPath, callback: (isDir: boolean) => void) => void;
@@ -343,10 +402,12 @@ isDirectory: (path: IPath, callback: (isDir: boolean) => void) => void;
 
 Checks if the path at "path" is a directory.
 
+|Parameter|Description|
+|---|---|
 |path|The path to check.|
 |callback|Callback invoked with the result, a boolean specifying if the node at "path" is a directory (if it exists at all).|
 
-
+---
 
 ```typescript
 makeDirectory: (path: IPath, callback: (success: boolean) => void) => void;
@@ -355,10 +416,12 @@ makeDirectory: (path: IPath, callback: (success: boolean) => void) => void;
 Creates a directory. The directory is created recursively, i.e., all
 the directories along the path are created if they don't exist yet.
 
+|Parameter|Description|
+|---|---|
 |path|The absolute path to the directory to create.|
 |callback|Callback called when the directory was created or an error occurred during creation.|
 
-
+---
 
 ```typescript
 readFile: (path: IPath, options: IReadFileOptions, callback: (contents: string) => void) => void;
@@ -370,11 +433,13 @@ Reads the contents of the file at "path".
 accessing a security scoped resource on Mac OS X, so there is no
 need to call startAccessingPath prior to calling this function.
 
+|Parameter|Description|
+|---|---|
 |path|The path identifying the file to read.|
 |options|Read options.|
 |callback|Callback invoked with the contents of the file as a string.|
 
-
+---
 
 ```typescript
 writeFile: (path: IPath, contents: string) => void;
@@ -382,10 +447,12 @@ writeFile: (path: IPath, contents: string) => void;
 
 Writes ```contents``` to a text file located at ```path```.
 
+|Parameter|Description|
+|---|---|
 |path|The location of the file.|
 |contents|The contents to write to the file.|
 
-
+---
 
 ```typescript
 deleteFiles: (path: IPath, relativeFilenames?: string) => void;
@@ -393,10 +460,12 @@ deleteFiles: (path: IPath, relativeFilenames?: string) => void;
 
 Deletes all the files described by ```path```. The file part of ```path``` can contain wildcards (\*, ?).
 
+|Parameter|Description|
+|---|---|
 |path|The path of the files to delete. The last path component can contain wildcard characters (\*, ?) to identify multiple files.|
 |relativeFilenames|Optionally, you can specify the file name(s), which are treated relatively to ```path```. Can contain wildcard characters (\*, ?).|
 
-
+---
 
 ```typescript
 startWatchingFiles: (path: IPath, extensions: string[]) => void;
@@ -417,10 +486,12 @@ Only one directory can be watched at a time.
 If this function is called while file watching is already active,
 the previous directory will no longer be watched.
 
+|Parameter|Description|
+|---|---|
 |path|The path to the directory to be watched for file changes.|
 |extensions|An array of file extensions starting with a dot ".". Only changes to files matching the extensions in this array will be reported. If the array is empty, all files are watched.|
 
-
+---
 
 ```typescript
 stopWatchingFiles: () => void;
@@ -428,7 +499,7 @@ stopWatchingFiles: () => void;
 
 Stops file watching which was previously started by calling ```startWatchingFiles```.
 
-
+---
 
 ```typescript
 getTempDir: (callback: (path: IPath) => void) => void;
@@ -436,9 +507,11 @@ getTempDir: (callback: (path: IPath) => void) => void;
 
 Retrieves the path to the temporary directory on the system.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback called with the path to the temporary directory.|
 
-
+---
 
 ```typescript
 getApplicationResourcesPath: (callback: (path: IPath) => void) => void;
@@ -449,9 +522,11 @@ On Mac, this is the "Resources" directory within the app bundle.
 On Windows, this is the directory "res" at the location of the app's
 executable.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback called with the app's resources path.|
 
-
+---
 
 ```typescript
 startProcess: (
@@ -471,6 +546,8 @@ Performs globbing on executablePath, so e.g.,
 "~/.gem/ruby/*\bin/sass" will resolve to something like
 "/Users/myusername/.gem/ruby/2.0.0/bin/sass".
 
+|Parameter|Description|
+|---|---|
 |executablePath|The path to the executable.|
 |args|The command line arguments to the executable.|
 |cwd|The current working directory for the executable.|
@@ -485,9 +562,11 @@ getNetworkIPs: (callback: (ips: string[]) => void) => void;
 
 Retrieves the IPv4 addresses of all network adapters of the computer.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback called with an array of IPv4 addresses.|
 
-
+---
 
 ```typescript
 getMACAddress: (callback: (macAddress: string) => void) => void;
@@ -495,9 +574,11 @@ getMACAddress: (callback: (macAddress: string) => void) => void;
 
 Retrieves the MAC address of the main network interface on the computer.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with the MAC address of the computer's main network adapter.|
 
-
+---
 
 ```typescript
 ajax: (options: IAJAXOptions) => void;
@@ -507,9 +588,11 @@ jQuery-compatible ajax method that can be used for cross-domain
 requests (only available in the Mac OS X WebView version of
 Zephyros since no XHR requests are supported there).
 
+|Parameter|Description|
+|---|---|
 |options|Cf. http://api.jquery.com/jquery.ajax/|
 
-
+---
 
 ```typescript
 getProxyForURL: (url: string, callback: (proxyConfig: IProxyConfig) => void) => void;
@@ -517,6 +600,8 @@ getProxyForURL: (url: string, callback: (proxyConfig: IProxyConfig) => void) => 
 
 Queries the system for a proxy URL to be used when accessing the URL "url".
 
+|Parameter|Description|
+|---|---|
 |url|The URL for which to obtain the system's proxy configuration.|
 |callback|The system's proxy configuration.|
 
@@ -530,10 +615,12 @@ setWindowSize: (size: ISize, callback?: (newSize: ISize) => void) => void;
 
 Sets the size of the app's window.
 
+|Parameter|Description|
+|---|---|
 |size|The new size of the window.|
 |callback|Callback called as soon as the window was resized. Mac OS X uses an animation to resize the window; the callback will be called as soon as the animation is complete. On Windows, the callback is called immediately (resizing doesn't animate). The callback is passed the new, actual size of the window.|
 
-
+---
 
 ```typescript
 setMinimumWindowSize: (size: ISize) => void;
@@ -541,6 +628,8 @@ setMinimumWindowSize: (size: ISize) => void;
 
 Sets the minimum window size. The user won't be able to resize the app's window below the specified size.
 
+|Parameter|Description|
+|---|---|
 |size|The minimum window size.|
 
 
@@ -555,10 +644,12 @@ Displays a OS notification with a title and a message.
 On Mac, the notification will appear at the top right corner of the
 screen, on Windows it will appear at the taskbar notification area.
 
+|Parameter|Description|
+|---|---|
 |title|The title of the notification.|
 |details|The message of the notification.|
 
-
+---
 
 ```typescript
 requestUserAttention: () => void;
@@ -580,12 +671,14 @@ Converts any base64-encoded image data to a base64-encoded PNG to
 convert any image format known to Mac to a PNG (displayable in the
 web content of the app).
 
-Available only on Mac OS X.
+**Available only on Mac OS X.**
 
+|Parameter|Description|
+|---|---|
 |base64ImageData|The image as a base64-encoded string to convert to the PNG format.|
 |callback|Callback called with the data URI of the converted image.|
 
-
+---
 
 ```typescript
 getPageImageForURL: (url: string, width: number, callback: (imageData: string) => void) => void;
@@ -593,11 +686,13 @@ getPageImageForURL: (url: string, width: number, callback: (imageData: string) =
 
 Retrieves an image (screenshot) for the webpage at the URL ```url``` and returns the image as a base64-encoded PNG.
 
+|Parameter|Description|
+|---|---|
 |url|The URL which to load and to take a screenshot of.|
 |width|The width of the image. The height will be adjusted automatically to create an image with a 4:3 aspect ratio.|
 |callback|Callback called with a data URI of the web page's image.|
 
-
+---
 
 ```typescript
 getLicenseData: (callback: (data: ILicenseData) => void) => void;
@@ -609,9 +704,11 @@ If the app was configured not to use licensing, null is returned.
 If the app wasn't activated yet by the user, all the fields of
 ```data``` passed to the callback will be empty strings.
 
+|Parameter|Description|
+|---|---|
 |callback|Callback invoked with the license data or null if no licensing is used in the app.|
 
-
+---
 
 ```typescript
 deactivateLicense: () => void;
