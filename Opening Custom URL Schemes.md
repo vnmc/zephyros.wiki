@@ -51,7 +51,7 @@ To react to a click on a URL with a custom scheme from within your JavaScript ap
 To ensure that the handler gets called when the app was started by clicking a URL with custom scheme, call ```app.getCustomURLs()``` once all custom URL handlers have been set up.
 
 ```javascript
-app.onCustomURL(function(url))
+app.onCustomURL(function(url)
 {
 	// do something with "url"
 	alert('The URL ' + url + ' was clicked!');
