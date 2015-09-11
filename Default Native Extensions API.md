@@ -49,7 +49,7 @@ started on a directory, and a file in that directory has changed.
 		 
 |Parameter|Description|
 |---|---|
-|callback|Function called with an array of IFileChange objects, each of which identifies a file that has changed (was deleted or modified).|
+|callback|Function called with an array of ```IFileChange``` objects, each of which identifies a file that has changed (was deleted or modified).|
 
 ---
 
@@ -91,7 +91,7 @@ Call this function to enable/disable or check/uncheck menu items of the applicat
 
 |Parameter|Description|
 |---|---|
-|items|An IMenuItemFlags object defining which menu items' states to modify. ```items``` is basically a hash with the menu items' IDs as keys and bitwise OR combination of the constants <ul><li>```ENABLED = 1```</li><li>```CHECKED = 2```</li></ul> as values (i.e., a value of 0 means disabled and unchecked, 1 means enabled and unchecked, 2 is disabled and checked, 3 is enabled and checked).|
+|items|An ```IMenuItemFlags``` object defining which menu items' states to modify. ```items``` is basically a hash with the menu items' IDs as keys and bitwise OR combination of the constants <ul><li>```ENABLED = 1```</li><li>```CHECKED = 2```</li></ul> as values (i.e., a value of 0 means disabled and unchecked, 1 means enabled and unchecked, 2 is disabled and checked, 3 is enabled and checked).|
 
 ---
 
@@ -104,7 +104,7 @@ createContextMenu creates a new context menu and returns an opaque handle in the
 		 
 |Parameter|Description|
 |---|---|
-|menuItems|An array of menu items (IMenuItem objects) making up the context menu.|
+|menuItems|An array of menu items (```IMenuItem``` objects) making up the context menu.|
 |callback|Callback called with an opaque menu handle to be passed to a subsequent call to ```showContextMenu```.|
 
 ---
@@ -151,7 +151,7 @@ to get the paths to the dropped files and URLs.
 
 |Parameter|Description|
 |---|---|
-|callback|Callback invoked with an array of IPath objects containing the paths and URLs which were dropped onto the app.|
+|callback|Callback invoked with an array of ```IPath``` objects containing the paths and URLs which were dropped onto the app.|
 
 ---
 
@@ -210,7 +210,7 @@ Loads the settings for the in-app updater.
 
 |Parameter|Description|
 |---|---|
-|callback|Callback function called with an IUpdaterSettings object.|
+|callback|Callback function called with an ```IUpdaterSettings``` object.|
 
 ---
 
@@ -223,7 +223,7 @@ Saves the settings for the in-app updater.
 
 |Parameter|Description|
 |---|---|
-|settings|The IUpdaterSettings object containing the updater settings.|
+|settings|The ```IUpdaterSettings``` object containing the updater settings.|
 
 
 
@@ -238,7 +238,7 @@ Finds all browsers installed on the system and calls ```callback``` with the res
 
 |Parameter|Description|
 |---|---|
-|callback|Callback invoked with the result, an array of IBrowser objects.|
+|callback|Callback invoked with the result, an array of ```IBrowser``` objects.|
 
 ---
 
@@ -251,7 +251,7 @@ Finds the default browser installed on the system.
 
 |Parameter|Description|
 |---|---|
-|callback|Callback invoked with an IBrowser object as argument representing the default browser.|
+|callback|Callback invoked with an ```IBrowser``` object as argument representing the default browser.|
 
 ---
 
@@ -265,7 +265,7 @@ Opens the URL ```url``` in the browser referenced by ```browser```.
 |Parameter|Description|
 |---|---|
 |url|The URL to open.|
-|browser|An IBrowser object (which can be retrieved by calling ```getBrowsers``` or ```getDefaultBrowser```) representing the browser in which the URL will be opened.|
+|browser|An ```IBrowser``` object (which can be retrieved by calling ```getBrowsers``` or ```getDefaultBrowser```) representing the browser in which the URL will be opened.|
 
 ---
 
@@ -274,11 +274,11 @@ Opens the URL ```url``` in the browser referenced by ```browser```.
 app.getBrowserForUserAgent: (userAgent: IUserAgent, ca llback: (browser: IBrowser) => void) => void;
 ```
 
-Tries to determine the browser (represented by an IBrowser object) corresponding to the user agent ```userAgent``.
+Tries to determine the browser (represented by an ```IBrowser``` object) corresponding to the user agent ```userAgent``.
 
 |Parameter|Description|
 |---|---|
-|userAgent|An IUserAgent object with information about the user agent.|
+|userAgent|An ```IUserAgent``` object with information about the user agent.|
 |callback|Callback invoked with the browser found for the user agent ```userAgent``` or null if no locally installed browser for that user agent could be found.|
 
 
@@ -746,11 +746,13 @@ Retrieves an image (screenshot) for the webpage at the URL ```url``` and returns
 app.getLicenseData: (callback: (data: ILicenseData) => void) => void;
 ```
 
-Retrieves an ILicenseData object with information about the license
+Retrieves an ```ILicenseData``` object with information about the license
 used for the activation of the app.
 If the app was configured not to use licensing, null is returned.
 If the app wasn't activated yet by the user, all the fields of
 ```data``` passed to the callback will be empty strings.
+
+**Note***: This function is not available in the AppStore version of Zephyros.
 
 |Parameter|Description|
 |---|---|
@@ -764,6 +766,8 @@ app.deactivateLicense: () => void;
 ```
 
 Revokes the app activation by removing the licensing information on the computer running the app.
+
+**Note***: This function is not available in the AppStore version of Zephyros.
 
 
 ## Interfaces
