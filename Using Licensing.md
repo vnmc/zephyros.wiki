@@ -12,7 +12,11 @@ To enable licensing, create an instance of ```Zephyros::LicenseManager``` in you
 
 ```c++
 Zephyros::LicenseManager* pLicenseManager = new Zephyros::LicenseManager();
-pLicenseManager->SetAPIURLs(TEXT("http://myserver.com/demo"), TEXT("http://myserver.com/activation"), TEXT("http://myserver.com/deactivation"));
+pLicenseManager->SetAPIURLs(
+	TEXT("http://myserver.com/demo"),
+	TEXT("http://myserver.com/activation"),
+	TEXT("http://myserver.com/deactivation")
+);
 pLicenseManager->SetLicenseInfo(100, TEXT("... public key ..."));
 pLicenseManager->SetNumberOfDemoDays(7);
 
@@ -150,6 +154,8 @@ virtual void Zephyros::AbstractLicenseManager::Start() {}
 
 This method is called when the licensing manager is started. Overwrite this method if you want to initialize your license manager implementation and show a dialog to enter the license information if the app hasn't been activated.
 
+If you don't overwrite, this method does nothing.
+
 ##### CanStartApp
 ```c++
 virtual bool Zephyros::AbstractLicenseManager::CanStartApp() = 0;
@@ -166,6 +172,8 @@ virtual bool Zephyros::AbstractLicenseManager::CheckDemoValidity()
 ```
 
 This method is called whenever the system clock is changed (e.g., the user changes the date) and every 6 hours. You can implement a check here to test if the demo hasn't expired yet and take the necessary measures if it has (e.g., display a message saying so and quit the app).
+
+If you don't overwrite, this method always returns ```false```.
    
 ##### GetLicenseInformation
 ```c++
@@ -173,6 +181,8 @@ virtual Zephyros::JavaScript::Object Zephyros::AbstractLicenseManager::GetLicens
 ```
 
 The [native JavaScript extensions](Default Native Extensions API) provide functionality to retrieve the licensing information (to whom the product was licensed) and to deactivate the app. This method returns the information passed to the JavaScript function ```getLicenseData```.
+
+This method must be overwritten.
    
 ##### ActivateFromURL
 ```c++
@@ -184,6 +194,14 @@ virtual int Zephyros::AbstractLicenseManager::ActivateFromURL(String url)
 
 This method is called when a URL was clicked that is set up to be a licensing link (cf. ```IsLicensingLink```). This method should activate the app using the information contained in the URL.
 
+The method returns
+* ```ACTIVATION_SUCCEEDED``` if the activation was successful,
+* ```ACTIVATION_FAILED``` if the activation failed, and
+* ``ACTIVATION_OBSOLETELICENSE``` if the URL contains obsolete license data.
+
+If you don't overwrite, this method returns ```ACTIVATION_FAILED```.
+
+
 ##### Deactivate
 ```c++
 virtual bool Zephyros::AbstractLicenseManager::Deactivate()
@@ -193,6 +211,10 @@ virtual bool Zephyros::AbstractLicenseManager::Deactivate()
 ```
 
 This method should deactivate the app, i.e., remove the licensing information stored on the system.
+
+The method returns ```true``` iff the deactivation succeeded.
+
+If you don't overwrite, this method returns ```false```.
 
 ##### IsLicensingLink
 ```c++        
@@ -211,6 +233,8 @@ To use this feature, you need to set up your app to [handle custom URL schemes](
 
 This method determines if ```url``` passed as a parameter is a URL that is to be used for licensing (e.g., if its first path part matches "license").
 
+If you don't overwrite, this method always returns ```false```, i.e., no URL will be recognized as licensing URL.
+
 ##### ShowEnterLicenseDialog
 ```c++
 virtual void Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog() {}
@@ -218,12 +242,16 @@ virtual void Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog() {}
 
 This method is only called from a app menu handler. It is called when the user clicks the menu item which is set up to show the activation dialog. For more information, see [The App Menu](The App Menu).
 
+If you don't overwrite, this method does nothing.
+
 ##### OpenPurchaseLicenseURL
 ```c++
 virtual void Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL() {}
 ```
 
 This method is only called from a app menu handler. It is called when the user clicks the menu item which is set up to open the shop URL. For more information, see [The App Menu](The App Menu).
+
+If you don't overwrite, this method does nothing.
 
 ##### GetReceiptChecker        
 ```c++
@@ -238,5 +266,7 @@ This method is meaningful on Mac OS X only.
 If you distribute your app both via the AppStore and directly, a ```ReceiptChecker``` can be used to make transitions between AppStore and non-AppStore versions possible for the user. E.g., you might release a non-AppStore version earlier than a AppStore update, and the user might want to obtain the new version before it is available in the AppStore. The AppStore version of the app must not use the licensing mechanism, thus, as she purchased an earlier version in the AppStore, she doesn't have any license key and no activation information stored on the system. However, when purchased through the AppStore, a "receipt" is issued. The ```ReceiptChecker``` checks the AppStore-issued receipt and, if valid, activates the app automatically.
 
 For more information how to set this up, please read [Using the Receipt Checker](Using the Receipt Checker).
+
+If you don't overwrite, the method returns ```NULL```, i.e., no receipt checker will be used.
 
 ## Server-Side API
