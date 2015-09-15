@@ -31,7 +31,9 @@ In this section, you can find the full public API of the default license manager
 
 ##### SetLicenseInfo
 ```c++
-void Zephyros::LicenseManager::SetLicenseInfo(int productId, const TCHAR* szPublicKey)
+void Zephyros::LicenseManager::SetLicenseInfo(
+	int productId,
+	const TCHAR* szPublicKey)
 ```
 Sets the current licensing information. 
 
@@ -42,7 +44,9 @@ Sets the current licensing information.
 
 ##### AddObsoleteLicenseInfo
 ```c++
-void Zephyros::LicenseManager::AddObsoleteLicenseInfo(int productId, const TCHAR* szPublicKey)
+void Zephyros::LicenseManager::AddObsoleteLicenseInfo(
+	int productId,
+	const TCHAR* szPublicKey)
 ```
 
 In case the current version of the app is preceded by legacy versions with different product IDs, i.e., if a different license key is required for the current version, ```AddObsoleteLicenseInfo``` can be used to set the legacy product IDs and corresponding public keys. If there are multiple obsolete versions, this method can be called for each legacy version of the product.
@@ -57,7 +61,9 @@ If the user then enters a legacy license key, she will be notified that the lice
 ##### GetNumberOfDemoDays / SetNumberOfDemoDays
 ```c++        
 int Zephyros::LicenseManager::GetNumberOfDemoDays()
-void Zephyros::LicenseManager::SetNumberOfDemoDays(int numDemoDays)
+
+void Zephyros::LicenseManager::SetNumberOfDemoDays(
+	int numDemoDays)
 ```
 
 Retrieves or sets the number of days on which the app can be used in demo mode.
@@ -66,7 +72,10 @@ Note that Zephyros's implementation only counts the days on which the software i
 
 ##### SetAPIURLs
 ```c++
-void Zephyros::LicenseManager::SetAPIURLs(const TCHAR* demoTokensURL, const TCHAR* activationURL, const TCHAR* deactivationURL)
+void Zephyros::LicenseManager::SetAPIURLs(
+	const TCHAR* demoTokensURL,
+	const TCHAR* activationURL,
+	const TCHAR* deactivationURL)
 ```
 
 Sets the server end-point URLs for retrieving demo tokens, for activating the app, and for deactivating the app.
@@ -76,7 +85,9 @@ See below for a description of the protocols.
 ##### GetShopURL / SetShopURL
 ```c++
 const TCHAR* Zephyros::LicenseManager::GetShopURL()
-void Zephyros::LicenseManager::SetShopURL(const TCHAR* shopURL)
+
+void Zephyros::LicenseManager::SetShopURL(
+	const TCHAR* shopURL)
 ```
 
 Gets/sets the URL of the shop where the app is sold. If set, a button is displayed on the license dialog, which, when clicked, takes the user to the online shop.
@@ -84,14 +95,17 @@ Gets/sets the URL of the shop where the app is sold. If set, a button is display
 ##### GetUpgradeURL / SetUpgradeURL
 ```c++
 const TCHAR* Zephyros::LicenseManager::GetUpgradeURL()
-void Zephyros::LicenseManager::SetUpgradeURL(const TCHAR* upgradeURL)
+
+void Zephyros::LicenseManager::SetUpgradeURL(
+	const TCHAR* upgradeURL)
 ```
 
 Gets/sets the URL at which upgrading information is displayed. If set and if ```AddObsoleteLicenseInfo``` was used to set legacy license information, a button is displayed on the information page shown when the user enters a legacy license key, which, when clicked, takes the user to the page with the upgrade information.
 
 ##### SetActivationLinkPrefix
 ```c++
-void Zephyros::LicenseManager::SetActivationLinkPrefix(const TCHAR* activationLinkPrefix)
+void Zephyros::LicenseManager::SetActivationLinkPrefix(
+	const TCHAR* activationLinkPrefix)
 ```
 
 Instead of entering all the license data manually, there is a possiblity to simplify the process for the user by offering clickable links that will contain the information for the activation and will activate the product when clicked.
@@ -104,15 +118,16 @@ This method sets the ```license``` part in the example. It can be any (URL-encod
         
 ##### SetLicenseInfoFilename
 ```c++
-void Zephyros::LicenseManager::SetLicenseInfoFilename(const TCHAR* licenseInfoFilename)
+void Zephyros::LicenseManager::SetLicenseInfoFilename(
+	const TCHAR* licenseInfoFilename)
 ```
 
 This method sets the name of the file in which the licensing information is saved. If not set, it defaults to ```license.dat```. The file is saved in a default OS location.
 
 ##### GetReceiptChecker / SetReceiptChecker
 ```c++
-virtual ReceiptChecker* GetReceiptChecker();
-void SetReceiptChecker(ReceiptChecker* pReceiptChecker);
+virtual Zephyros::ReceiptChecker* GetReceiptChecker();
+void SetReceiptChecker(Zepyhros::ReceiptChecker* pReceiptChecker);
 ```
  
 This method is meaningful on Mac OS X only.
@@ -130,49 +145,62 @@ Below is a descriptions of the methods.
 
 ##### Start
 ```c++
-virtual void Start() {}
+virtual void Zephyros::AbstractLicenseManager::Start() {}
 ```
 
 This method is called when the licensing manager is started. Overwrite this method if you want to initialize your license manager implementation and show a dialog to enter the license information if the app hasn't been activated.
 
 ##### CanStartApp
 ```c++
-virtual bool CanStartApp() = 0;
+virtual bool Zephyros::AbstractLicenseManager::CanStartApp() = 0;
 ```
 
 You must overwrite this method. It must return ```true``` if the app can be started, i.e., if valid licensing information was found on the system.
 
 ##### CheckDemoValidity
 ```c++
-virtual bool CheckDemoValidity() { return false; }
+virtual bool Zephyros::AbstractLicenseManager::CheckDemoValidity()
+{
+	return false;
+}
 ```
 
 This method is called whenever the system clock is changed (e.g., the user changes the date) and every 6 hours. You can implement a check here to test if the demo hasn't expired yet and take the necessary measures if it has (e.g., display a message saying so and quit the app).
    
 ##### GetLicenseInformation
 ```c++
-virtual JavaScript::Object GetLicenseInformation() = 0;
+virtual Zephyros::JavaScript::Object Zephyros::AbstractLicenseManager::GetLicenseInformation() = 0;
 ```
 
 The [native JavaScript extensions](Default Native Extensions API) provide functionality to retrieve the licensing information (to whom the product was licensed) and to deactivate the app. This method returns the information passed to the JavaScript function ```getLicenseData```.
    
 ##### ActivateFromURL
 ```c++
-virtual int ActivateFromURL(String url) { return ACTIVATION_FAILED; }
+virtual int Zephyros::AbstractLicenseManager::ActivateFromURL(String url)
+{
+	return ACTIVATION_FAILED;
+}
 ```
 
 This method is called when a URL was clicked that is set up to be a licensing link (cf. ```IsLicensingLink```). This method should activate the app using the information contained in the URL.
 
 ##### Deactivate
 ```c++
-virtual bool Deactivate() { return false; }
+virtual bool Zephyros::AbstractLicenseManager::Deactivate()
+{
+	return false;
+}
 ```
 
 This method should deactivate the app, i.e., remove the licensing information stored on the system.
 
 ##### IsLicensingLink
 ```c++        
-virtual bool IsLicensingLink(const TCHAR* url) { return false; }
+virtual bool Zephyros::AbstractLicenseManager::IsLicensingLink(
+	const TCHAR* url)
+{
+	return false;
+}
 ```
 
 Instead of entering all the license data manually, there is a possiblity to simplify the process for the user by offering clickable links that will contain the information for the activation and will activate the product when clicked.
@@ -185,21 +213,24 @@ This method determines if ```url``` passed as a parameter is a URL that is to be
 
 ##### ShowEnterLicenseDialog
 ```c++
-virtual void ShowEnterLicenseDialog() {}
+virtual void Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog() {}
 ```
 
 This method is only called from a app menu handler. It is called when the user clicks the menu item which is set up to show the activation dialog. For more information, see [The App Menu](The App Menu).
 
 ##### OpenPurchaseLicenseURL
 ```c++
-virtual void OpenPurchaseLicenseURL() {}
+virtual void Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL() {}
 ```
 
 This method is only called from a app menu handler. It is called when the user clicks the menu item which is set up to open the shop URL. For more information, see [The App Menu](The App Menu).
 
 ##### GetReceiptChecker        
 ```c++
-virtual ReceiptChecker* GetReceiptChecker() { return NULL; }
+virtual ReceiptChecker* Zephyros::AbstractLicenseManager::GetReceiptChecker()
+{
+	return NULL;
+}
 ```
 
 This method is meaningful on Mac OS X only.
