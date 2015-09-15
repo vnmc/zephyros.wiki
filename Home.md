@@ -32,6 +32,7 @@ int MAIN(MAIN_ARGS)
 	return Zephyros::Run(INIT_APPLICATION_ARGS,
 		TEXT("Zephyros Sample App"), // app name
 		TEXT("1.0.0"),               // app version
-		TEXT("app/index.html"));     // web-app URL
+		TEXT("app/index.html")       // web-app URL
+	);
 }
 ```
