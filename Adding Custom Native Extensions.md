@@ -58,7 +58,8 @@ A ```NativeFunction``` object basically stores a function pointer and argument d
 Say, we want to create a native function which adds two numbers provided as arguments, i.e., something like
 
 ```c++
-int myFunction(int firstNumber, int secondNumber) {
+int myFunction(int firstNumber, int secondNumber)
+{
     return firstNumber + secondNumber;
 }
 ```
@@ -66,9 +67,10 @@ int myFunction(int firstNumber, int secondNumber) {
 We want to make ```myFunction``` available to JavaScript so it can be invoked like so:
 
 ```javascript
-var num1 = ...;
-var num2 = ...;
-app.myFunction(num1, num2, function(result) {
+var num1 = 123;
+var num2 = 321;
+app.myFunction(num1, num2, function(result)
+{
     alert(result);
 });
 ```

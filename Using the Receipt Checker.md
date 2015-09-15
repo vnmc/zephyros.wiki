@@ -1,0 +1,2 @@
+Using the Receipt Checker
+=========================
