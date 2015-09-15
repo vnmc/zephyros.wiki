@@ -29,6 +29,9 @@ In addition, Zephyros comes with built-in licensing allowing for a demo and paid
 
 int MAIN(MAIN_ARGS)
 {
-	return Zephyros::Run(INIT_APPLICATION_ARGS, TEXT("Zephyros Sample App"), TEXT("1.0.0"), TEXT("app/index.html"));
+	return Zephyros::Run(INIT_APPLICATION_ARGS,
+		TEXT("Zephyros Sample App"), // app name
+		TEXT("1.0.0"),               // app version
+		TEXT("app/index.html"));     // web-app URL
 }
 ```
