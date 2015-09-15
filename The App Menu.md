@@ -1,14 +1,36 @@
 The App Menu
 ============
 
+## Handling Menu Commands in JavaScript
+
+When the user selects a native menu item, the ```onMenuCommand``` event in the JavaScript part of the app will be triggered. The event handler functions receive a string argument, the command ID, which was set in the native menu (see below).
+
+Example:
+
+```javascript
+app.onMenuCommand(function(commandId)
+{
+	switch (commandId)
+	{
+	case 'about':
+		showAboutBox();
+		break;
+		
+	// more cases...
+	}
+});
+```
+
 ## Mac OS X
 
 Design the app's menu using Xcode's menu designer.
 
 For use with Zephyros (to attach default actions to a menu item (see "Predefined Command IDs" below) or to be able to handle a menu selection from the JavaScript part of the app), these steps have to be performed for a menu item:
 
+* If the XIB file containig the menu doesn't contain a "Menu Handler" object yet, add an "Object" to the "Objects" section of the XIB file and set its class name to ```ZPYMenuHandler```. The object will get the label "Menu Handler".
 * In the inspector in Xcode, in the identity inspector tab, set the menu item's class to ```ZPYMenuItem``` (a Zephyros extension of the default menu item class ```NSMenuItem```).
 * Add a new entry to the "User Defined Runtime Attributes" in the same inspector tab. Set the Type to ```String```, the Key Path to ```commandId```, and the Value to an arbitrary command ID string. You'll receive this command ID string in ```onMenuCommand``` event callbacks in the JavaScript part of your app (cf. [The Default JavaScript Native Extensions API](The Default JavaScript Native Extensions API)). If you set the command ID to one of the predefined command IDs listed below, a default action will be carried out instead, and the JavaScript event handler won't be called.
+* In the connections inspector connect "selector" in the "Sent Actions" section to the "Menu Handler" object's "performClick:" selector: Drag the circle next to "selector" on the the "Menu Handler", and then click "performClick:".
 
 ### Predefined Command IDs
 
