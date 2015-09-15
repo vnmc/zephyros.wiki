@@ -197,7 +197,7 @@ This method is called when a URL was clicked that is set up to be a licensing li
 The method returns
 * ```ACTIVATION_SUCCEEDED``` if the activation was successful,
 * ```ACTIVATION_FAILED``` if the activation failed, and
-* ``ACTIVATION_OBSOLETELICENSE``` if the URL contains obsolete license data.
+* ```ACTIVATION_OBSOLETELICENSE``` if the URL contains obsolete license data.
 
 If you don't overwrite, this method returns ```ACTIVATION_FAILED```.
 
