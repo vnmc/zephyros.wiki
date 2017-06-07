@@ -1,9 +1,142 @@
 The App Menu
 ============
 
+## Building the App Menu
+
+In Zephyros, the app menu is built in JavaScript using the [createMenu](#) function, which gets passed the entire menu structure.
+
+The function can be called more than once if you want to replace the entire menu. If you want to delete specific menu items without rebuilding the entire menu, use the [removeMenuItem](#removemenuitem) function.
+
+To enable/disable and check/uncheck specific menu items, the [setMenuItemStatuses](#setmenuitemstatuses) function is used. Its argument is a hash (mapping menu command IDs to status constants), so you can set the statuses of multiple menu items at once.
+
+Example:
+
+```javascript
+const KEY_SHIFT = 1;
+const KEY_CTRL_CMD = 2;
+const KEY_ALT = 4;
+const KEY_MAC_CTRL = 8;
+
+const STATUS_ENABLED = 1;
+const STATUS_CHECKED = 2;
+
+app.creteMenu([
+	{
+		// create a "File" menu
+		// the underscore before the "F" makes the "F" the underlined
+		// character, letting the user press "F" to activate the menu 
+		// itemonce the menu is focused
+		caption: '_File',
+		
+		// this menu item doesn't have any commandId because it
+		// contains submenu items
+		subMenuItems: [
+			{
+				caption: '_New',
+				menuCommandId: 'file-new',
+				
+				// assign the shortcut Ctrl+N (Cmd-N) to this menu item
+				key: 'n',
+				keyModifiers: KEY_CTRL_CMD,
+			},
+			{
+				caption: '_Open',
+				menuCommandId: 'file-open'
+			}
+		]
+	},
+	{
+		caption: '_Help',
+		subMenuItems: [
+			{
+				caption: '_About',
+				menuCommandId: 'help-about'
+			},
+			{
+				caption: '_Dummy',
+				menuCommandId: 'help-dummy'
+			}
+		]
+	}
+]);
+
+// depending on status variables, we want to set the menu item statuses:
+app.setMenuItemStatuses({
+	'file-open': 0, // disable "Open"
+	'help-dummy': STATUS_ENABLED | STATUS_CHECKED
+});
+
+// some time later, we want to remove the "Dummy" menu item:
+app.removeMenuItem('help-dummy');
+```
+
+### Predefined Command IDs
+
+There are a few predefined command IDs, which are handled internally by Zephyros (i.e., without requiring implementing an action for them):
+
+|Command ID|Action|
+|---|---|
+|"terminate"|Terminates the app.|
+|"check_update"|Requests the in-app updater to check for updates.|
+|"enter_license"|Invokes ```Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog```, which is supposed to display a dialog in which the user can enter her license details (see [Using Licensing](Using Licensing)).|
+|"purchase_license"|Invokes ```Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL```, which is supposed to open the online shop URL where the app can be purchased (see [Using Licensing](Using Licensing)).|
+
+### Special Considerations
+
+On Mac, make sure that, among the default menus, you build the *Edit* menu. Otherwise the user won't be given the keyboard shortcuts for copying and pasting data, etc.
+A typical *Edit* menu (for Mac) looks like this:
+
+```javascript
+var editMenu = {
+    caption: '_Edit',
+    subMenuItems: [
+        {
+            caption: '_Undo',
+            key: 'z',
+            keyModifiers: 2,
+            systemCommandId: 'undo:'
+        },
+        {
+            caption: '_Redo',
+            key: 'z',
+            keyModifiers: 3,
+            systemCommandId: 'redo:'
+        },
+        { caption: '-' },
+        {
+            caption: '_Cut',
+            key: 'x',
+            keyModifiers: 2,
+            systemCommandId: 'cut:'
+        },
+        {
+            caption: '_Copy',
+            key: 'c',
+            keyModifiers: 2,
+            systemCommandId: 'copy:'
+        },
+        {
+            caption: '_Paste',
+            key: 'v',
+            keyModifiers: 2,
+            systemCommandId: 'paste:'
+        },
+        { caption: '-' },
+        {
+            caption: 'Select _All',
+            key: 'a',
+            keyModifiers: 2,
+            systemCommandId: 'selectAll:'
+        }
+    ]
+};
+```
+
+Note that all actions are carried out by native OS actions, so you don't need to implement them yourself.
+
 ## Handling Menu Commands in JavaScript
 
-When the user selects a native menu item, the ```onMenuCommand``` event in the JavaScript part of the app will be triggered. The event handler functions receive a string argument, the command ID, which was set in the native menu (see below).
+When the user selects a native menu item, the [onMenuCommand](#onmenucommand) event in the JavaScript part of the app will be triggered. The event handler functions receive a string argument, the command ID, which was set in the native menu (see below).
 
 Example:
 
@@ -12,7 +145,7 @@ app.onMenuCommand(function(commandId)
 {
 	switch (commandId)
 	{
-	case 'about':
+	case 'help-about':
 		showAboutBox();
 		break;
 		
@@ -20,67 +153,3 @@ app.onMenuCommand(function(commandId)
 	}
 });
 ```
-
-## Mac OS X
-
-Design the app's menu using Xcode's menu designer.
-
-For use with Zephyros (to attach default actions to a menu item (see "Predefined Command IDs" below) or to be able to handle a menu selection from the JavaScript part of the app), these steps have to be performed for a menu item:
-
-* If the XIB file containig the menu doesn't contain a "Menu Handler" object yet, add an "Object" to the "Objects" section of the XIB file and set its class name to ```ZPYMenuHandler```. The object will get the label "Menu Handler".
-* In the inspector in Xcode, in the identity inspector tab, set the menu item's class to ```ZPYMenuItem``` (a Zephyros extension of the default menu item class ```NSMenuItem```).
-* Add a new entry to the "User Defined Runtime Attributes" in the same inspector tab. Set the Type to ```String```, the Key Path to ```commandId```, and the Value to an arbitrary command ID string. You'll receive this command ID string in ```onMenuCommand``` event callbacks in the JavaScript part of your app (cf. [The Default JavaScript Native Extensions API](The Default JavaScript Native Extensions API)). If you set the command ID to one of the predefined command IDs listed below, a default action will be carried out instead, and the JavaScript event handler won't be called.
-* In the connections inspector connect "selector" in the "Sent Actions" section to the "Menu Handler" object's "performClick:" selector: Drag the circle next to "selector" on the the "Menu Handler", and then click "performClick:".
-
-### Predefined Command IDs
-
-|Command ID|Action|
-|---|---|
-|```enter_license```|Invokes ```Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog```, which is supposed to display a dialog in which the user can enter her license details (see [Using Licensing](Using Licensing)).|
-|```purchase_license```|Invokes ```Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL```, which is supposed to open the online shop URL where the app can be purchased (see [Using Licensing](Using Licensing)).|
-
-### Internationalization
-
-```ZPYMenuItem``` comes with built-in i18n support. To use i18n support for menus, you can set the custom class in the identity inspector to ```ZPYMenu```.
-
-The i18n support takes the menu item's text and passes it through ```NSLocalizedStringFromTable```. Thus, to translate menu texts
-
-* create a strings file in your app and in Xcode's inspector, in the file inspector tab, click the "Localize" button;
-* add all the menu and menu item texts to the strings file and provide the translation (e.g., ```"About Zephyros Sample App" = "Über Zephyros Sample App";```);
-* in the main function of your app, use ```Zephyros::SetOSXInfo``` to set the strings table; e.g., if you saved the strings file as "Localizable.strings", set the table like so: 
-
-```c++
-#ifdef OS_MACOSX
-	Zephyros::SetOSXInfo("Localizable");
-#endif
-```
-
-## Windows
-
-Build your menu and the translations using Visual Studio's menu builder.
-
-In the ```main``` function of the app, use ```Zephyros::SetMenuIDForCommand``` to map the numeric menu IDs to the command ID strings, e.g.,
-
-```c++
-int MAIN(MAIN_ARGS)
-{
-	// ...
-	
-#ifdef OS_WIN
-	Zephyros::SetMenuIDForCommand(ID_FILE_OPEN, TEXT("file_open"));
-	// ... more mappings...
-#endif
-	
-	// ...
-}
-```
-
-### Predefined Menu IDs
-
-There are the following menu IDs predefined in ```src/res/windows/resource.h```, which you can use for your menus:
-
-|Menu ID|Action|
-|---|---|
-|ID_FILE_CHECKFORUPDATES|Invokes the WinSparkle function to check if there is a new version of the software available. To set up version checking, please see [Using the In-App Updater](Using the In-App Updater).|
-|ID_HELP_ENTERLICENSEKEY|Invokes ```Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog```, which is supposed to display a dialog in which the user can enter her license details (see [Using Licensing](Using Licensing)).|
-|ID_HELP_PURCHASELICENSE|Invokes ```Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL```, which is supposed to open the online shop URL where the app can be purchased (see [Using Licensing](Using Licensing)).|

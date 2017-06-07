@@ -11,16 +11,23 @@ Zephyros's licensing mechanism is largely based on [CocoaFob](https://github.com
 To enable licensing, create an instance of ```Zephyros::LicenseManager``` in your app's main function, configure it, and pass it to ```Zephyros::SetLicenseManager```:
 
 ```c++
-Zephyros::LicenseManager* pLicenseManager = new Zephyros::LicenseManager();
-pLicenseManager->SetAPIURLs(
-	TEXT("http://myserver.com/demo"),
-	TEXT("http://myserver.com/activation"),
-	TEXT("http://myserver.com/deactivation")
-);
-pLicenseManager->SetLicenseInfo(100, TEXT("... public key ..."));
-pLicenseManager->SetNumberOfDemoDays(7);
-
-Zephyros::SetLicenseManager(pLicenseManager);
+int MAIN(MAIN_ARGS)
+{
+	...
+	
+	Zephyros::LicenseManager* pLicenseManager = new Zephyros::LicenseManager();
+	pLicenseManager->SetAPIURLs(
+		TEXT("http://myserver.com/demo"),
+		TEXT("http://myserver.com/activation"),
+		TEXT("http://myserver.com/deactivation")
+	);
+	pLicenseManager->SetLicenseInfo(100, TEXT("... public key ..."));
+	pLicenseManager->SetNumberOfDemoDays(7);
+	
+	Zephyros::SetLicenseManager(pLicenseManager);
+	
+	...
+}
 ```
 
 The call to ```SetAPIURLs``` sets the server-side end-points the license manager will contact when the demo is started (the server will return demo tokens, one for each day the app can be used in demo mode), when the app is activated (i.e., the license information is entered by the user), and when the app is deactivated (i.e., the license information is removed). Invoking this method with the correct end-point URLs is mandatory. The server part is discussed below.
