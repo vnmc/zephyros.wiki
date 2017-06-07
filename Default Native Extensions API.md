@@ -1107,6 +1107,8 @@ enum EFileChangeAction
 }
 ```
 
+---
+
 #### EOutputStreamType
 ```typescript
 enum EOutputStreamType
@@ -1115,6 +1117,8 @@ enum EOutputStreamType
     STDERR = 2
 }
 ```
+
+---
 
 ### Interfaces
 
@@ -1138,6 +1142,8 @@ interface IAJAXOptions
 |success|Function invoked when the request terminated successfully.|
 |error|Function invoked when there was an error during the request.|
 
+---
+
 #### IBrowser
 ```typescript
 interface IBrowser
@@ -1158,7 +1164,9 @@ interface IBrowser
 |id|An internal ID to identify the browser.|
 |image|Base64-encoded PNG of the browser icon.|
 |isDefaultBrowser|Flag indicating if this is the default browser.|
-|statusCode||
+|statusCode|Normally, the statusCode is 0. On Windows, if the path to the executable couldn't be found in the registry, statusCode is set to the constant 3001.|
+
+---
 
 
 #### IFileChange
@@ -1175,6 +1183,8 @@ interface IFileChange
 |path|The path to the file that was changed.|
 |action|The file modification type, an [EFileChangeAction](#efilechangeaction) value.|
 
+---
+
 #### IFileDialogOptions
 ```typescript
 interface IFileDialogOptions
@@ -1183,8 +1193,8 @@ interface IFileDialogOptions
     initialFile?: string;
     initialDirectory?: string;
     filters?: {
-        description: string;
-        extensions: string;
+        description?: string;
+        extensions?: string;
     }[];
     folderSelectionText?: string;
 }
@@ -1195,8 +1205,10 @@ interface IFileDialogOptions
 |title|The dialog title. If omitted, the OS's default value will be used.|
 |initialFile|The initial file name. Omit to use the default value.|
 |initialDirectory|The initial directory displayed in the dialog. If omitted, the last recently used directory will be displayed.|
-|filters|A list of file filters shown in the file dialog.|
+|filters|A list of file filters shown in the file dialog.<ul><li>The ```description``` property is a string describing the file type(s) (e.g., "Images").</li><li>The ```extensions``` property is a string of semicolon-separated file extensions (e.g., "\*.png;\*.jpg;\*.jpeg;\*.gif;\*.bmp").</li></ul>|
 |folderSelectionText|The text used to display as file name when a file-or-folder dialog is shown. This text will signify that a folder was chosen. Defaults to "Folder Selection.".|
+
+---
 
 #### ILicenseData
 ```typescript
@@ -1213,6 +1225,8 @@ interface ILicenseData
 |licenseKey|The license key.|
 |fullName|The full (first and last) name.|
 |company|The company name.|
+
+---
 
 #### IMenuItem
 ```typescript
@@ -1238,6 +1252,8 @@ interface IMenuItem
 |systemCommandId|An OS-specific command ID, which will (automatically) trigger an OS-specific action.<br>**Possible values on macOS:**<ul><li>*Application Menu:*<ul><li>"hide:" (Hide "App")</li><li>"hideOtherApplications:" (Hide Others)</li><li>"unhideAllApplications:" (Show All)</li><li>"terminate:" (Quit "App")</li></ul></li><li>*File Menu:*<ul><li>"newDocument:" (New)</li><li>"openDocument:" (Open...)</li><li>"performClose:" (Close)</li><li>"saveDocument:" (Save...)</li><li>"saveDocumentAs:" (Save As...)</li><li>"revertDocumentToSaved:" (Revert To Saved)</li><li>"runPageLayout:" (Page Setup)</li><li>"print:" (Print...)</li></ul></li><li>*Edit Menu:*<ul><li>"undo:" (Undo)</li><li>"redo:" (Redo)</li><li>"cut:" (Cut)</li><li>"copy:" (Copy)</li><li>"paste:" (Paste)</li><li>"pasteAsPlainText:" (Past and Match Style)</li><li>"delete:" (Delete)</li><li>"selectAll:" (Select All)</li></ul></li><li>*Edit > Find Menu:*<ul><li>"performFindPanelAction:" (Find...)</li><li>"performTextFinderAction:" (Find and Replace...)</li><li>"performFindPanelAction:" (Find Next)</li><li>"performFindPanelAction:" (Find Previous)</li><li>"performFindPanelAction:" (Use Selection for Find)</li><li>"centerSelectionInVisibleArea:" (Jump to Selection)</li></ul></li><li>*Edit > Spelling and Grammar Menu:*<ul><li>"showGuessPanel:" (Show Spelling and Grammar)</li><li>"checkSpelling:" (Check Document Now)</li><li>"toggleContinuousSpellChecking:" (Check Spelling While Typing)</li><li>"toggleGrammarChecking:" (Check Grammar with Spelling)</li><li>"toggleAutomaticSpellingCorrection:" (Correct Spelling Automatically)</li></ul></li><li>*Edit > Substitutions Menu:*<ul><li>"orderFrontSubstitutionsPanel:" (Show Substitutions)</li><li>"toggleSmartInsertDelete:" (Smart Copy/Paste)</li><li>"toggleAutomaticQuoteSubstitution:" (Smart Quotes)</li><li>"toggleAutomaticDashSubstitution:" (Smart Dashes)</li><li>"toggleAutomaticLinkDetection:" (Smart Links)</li><li>"toggleAutomaticDataDetection:" (Data Detectors)</li><li>"toggleAutomaticTextReplacement:" (Text Replacement)</li></ul></li><li>*Edit > Transformations Menu:*<ul><li>"uppercaseWord:" (Make Upper Case)</li><li>"lowercaseWord:" (Make Lower Case)</li><li>"capitalizeWord:" (Capitalize)</li></ul></li><li>*Edit > Speech Menu:*<ul><li>"startSpeaking:" (Start Speaking)</li><li>"stopSpeaking:" (Stop Speaking)</li></ul></li><li>*View Menu:*<ul><li>"toggleFullScreen:" (Enter Full Screen)</li></ul></li><li>*Window Menu:*<ul><li>"performMiniaturize:" (Minimize)</li><li>"performZoom:" (Zoom)</li><li>"arrangeInFront:" (Bring All to Front)</li></ul></ul>|
 |subMenuItems|An array of [IMenuItem](#imenuitem) objects specifying the submenu items of this menu item. If omitted, the menu item won't have any submenu items.|
 
+---
+
 #### IMenuItemFlags
 ```typescript
 interface IMenuItemFlags
@@ -1250,6 +1266,8 @@ A hash with menu command IDs as keys (as defined when using [createMenu](#create
 
 * 1: the corresponding menu item is enabled,
 * 2: the corresponding menu item is checked.
+
+---
 
 #### IOutputStreamData
 ```typescript
@@ -1264,6 +1282,8 @@ interface IOutputStreamData
 |---|---|
 |fd|The output stream type (stdout, stderr).|
 |text|The text written to the output stream.|
+
+---
 
 #### IPath
 ```typescript
@@ -1282,6 +1302,8 @@ interface IPath
 |isDirectory|Flag indicating if the path represents a directory (```true```) or a file (```false```)|
 |url|On macOS: the file URL with bookmark.|
 |hasSecurityAccessData|Flag indicating if the ```url``` contains security access data.|
+
+---
 
 #### IProxyConfig
 ```typescript
@@ -1303,6 +1325,8 @@ interface IProxyConfig
 |username|If the proxy requires authentication: the user name.|
 |password|If the proxy requires authentication: the password.|
 
+---
+
 #### IReadFileOptions
 ```typescript
 interface IReadFileOptions
@@ -1315,6 +1339,7 @@ interface IReadFileOptions
 |---|---|
 |encoding|The encoding, can be one of<ul><li>"utf-8"</li><li>"text/plain;utf-8"</li><li>"image/png;base64"</li></ul>If not provided, the file is read as plain text UTF-8 file. If "image/png;base64" is used as encoding, the file is interpreted as image file, converted to PNG, and returned as base-64 encoded data URL.|
 
+---
 
 #### ISize
 ```typescript
@@ -1329,6 +1354,8 @@ interface ISize
 |---|---|
 |width|The width.|
 |height|The height.|
+
+---
 
 #### IStat
 ```typescript
@@ -1349,6 +1376,8 @@ interface IStat
 |fileSize|The size of the file.|
 |creationDate|The creation date of the file. Note that the creation date isn't available on Linux.|
 |modificationDate|The date when the file was last modified.|
+
+---
 
 #### ITouchBarItem
 ```typescript
@@ -1372,6 +1401,8 @@ interface ITouchBarItem
 |backgroundColor|The background color of the button in HEX format.|
 |items|If this TouchBar item is supposed to be a (scrollable) group, the TouchBar items contained in this group.|
 
+---
+
 #### IUpdaterSettings
 ```typescript
 interface IUpdaterSettings
@@ -1387,6 +1418,8 @@ interface IUpdaterSettings
 |autoCheck|Flag indicating that the updater checks for updates automatically.|
 |frequency|Check frequency in seconds.|
 |autoDownload|Download the new version automatically.<br>If this option isn't present, don't display it in the GUI.|
+
+---
 
 #### IUserAgent
 ```typescript
@@ -1405,6 +1438,8 @@ interface IUserAgent
 |version|The version of the user agent.|
 |id|An internal ID identifying the user agent.|
 |raw|The raw user agent string.|
+
+---
 
 #### IWriteFileOptions
 ```typescript

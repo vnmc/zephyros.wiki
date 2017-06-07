@@ -3,11 +3,11 @@ The App Menu
 
 ## Building the App Menu
 
-In Zephyros, the app menu is built in JavaScript using the [createMenu](#) function, which gets passed the entire menu structure.
+In Zephyros, the app menu is built in JavaScript using the [createMenu](Default-Native-Extensions-API#createMenu) function, which gets passed the entire menu structure.
 
-The function can be called more than once if you want to replace the entire menu. If you want to delete specific menu items without rebuilding the entire menu, use the [removeMenuItem](#removemenuitem) function.
+The function can be called more than once if you want to replace the entire menu. If you want to delete specific menu items without rebuilding the entire menu, use the [removeMenuItem](Default-Native-Extensions-API#removemenuitem) function.
 
-To enable/disable and check/uncheck specific menu items, the [setMenuItemStatuses](#setmenuitemstatuses) function is used. Its argument is a hash (mapping menu command IDs to status constants), so you can set the statuses of multiple menu items at once.
+To enable/disable and check/uncheck specific menu items, the [setMenuItemStatuses](Default-Native-Extensions-API#setmenuitemstatuses) function is used. Its argument is a hash (mapping menu command IDs to status constants), so you can set the statuses of multiple menu items at once.
 
 Example:
 
@@ -136,7 +136,7 @@ Note that all actions are carried out by native OS actions, so you don't need to
 
 ## Handling Menu Commands in JavaScript
 
-When the user selects a native menu item, the [onMenuCommand](#onmenucommand) event in the JavaScript part of the app will be triggered. The event handler functions receive a string argument, the command ID, which was set in the native menu (see below).
+When the user selects a native menu item, the [onMenuCommand](Default-Native-Extensions-API#onmenucommand) event in the JavaScript part of the app will be triggered. The event handler functions receive a string argument, the command ID, which was set in the native menu (see below).
 
 Example:
 
