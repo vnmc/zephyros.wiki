@@ -78,8 +78,8 @@ There are a few predefined command IDs, which are handled internally by Zephyros
 |---|---|
 |"terminate"|Terminates the app.|
 |"check_update"|Requests the in-app updater to check for updates.|
-|"enter_license"|Invokes ```Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog```, which is supposed to display a dialog in which the user can enter her license details (see [Using Licensing](Using Licensing)).|
-|"purchase_license"|Invokes ```Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL```, which is supposed to open the online shop URL where the app can be purchased (see [Using Licensing](Using Licensing)).|
+|"enter_license"|Invokes ```Zephyros::AbstractLicenseManager::ShowEnterLicenseDialog```, which is supposed to display a dialog in which the user can enter her license details (see [Using Licensing](Using-Licensing)).|
+|"purchase_license"|Invokes ```Zephyros::AbstractLicenseManager::OpenPurchaseLicenseURL```, which is supposed to open the online shop URL where the app can be purchased (see [Using Licensing](Using-Licensing)).|
 
 ### Special Considerations
 
