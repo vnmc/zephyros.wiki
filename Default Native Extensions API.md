@@ -871,15 +871,13 @@ app.startProcess: (
 	executablePath: string, 
 	args: string[], 
 	cwd: string, 
-	callback: (exitCode: number, output: IOutputStreamData[]) => void
+	callback: (err: Error, exitCode: number, output: IOutputStreamData[]) => void
 ) => void;
 ```
 
 Starts the process with path ```executablePath``` and arguments ```args```
 in the directory ```cwd```.
 The callback is invoked as soon as the process has terminated.
-If the process couldn't be started, the callback is called with
-```null``` as ```exitCode```.
 
 Performs globbing on executablePath, so e.g.,
 "~/.gem/ruby/*\bin/sass" will resolve to something like
@@ -890,7 +888,7 @@ Performs globbing on executablePath, so e.g.,
 |executablePath|The path to the executable.|
 |args|The command line arguments to the executable.|
 |cwd|The current working directory for the executable.|
-|callback|Callback called when the process launched has terminated. The callback is passed the exit code of the process and an array of [IOutputStreamData](#ioutputstreamdata) objects containing the contents of stdout and stderr.|
+|callback|Callback called when the process launched has terminated. The callback is passed an error object (```null``` if there was no error), the exit code of the process, and an array of [IOutputStreamData](#ioutputstreamdata) objects containing the contents of stdout and stderr. If there was an error, both ```exitCode``` and ```output``` are ```null```.|
 
 ### URLs
 
